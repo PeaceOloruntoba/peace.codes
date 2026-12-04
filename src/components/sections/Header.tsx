@@ -16,7 +16,12 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("theme");
+    let savedTheme: string | null = null;
+    try {
+      savedTheme = window.localStorage.getItem("theme");
+    } catch {
+      // Use the system preference when browser storage is unavailable.
+    }
     const shouldUseDark =
       savedTheme === "dark" ||
       (savedTheme === null &&
@@ -27,7 +32,11 @@ export default function Header() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
-    window.localStorage.setItem("theme", darkMode ? "dark" : "light");
+    try {
+      window.localStorage.setItem("theme", darkMode ? "dark" : "light");
+    } catch {
+      // The selected theme still applies for this visit.
+    }
   }, [darkMode]);
 
   const toggleTheme = () => setDarkMode((current) => !current);

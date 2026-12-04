@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 
-const ScrollToTop: React.FC = () => {
+const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   // Show button when user scrolls down beyond hero section

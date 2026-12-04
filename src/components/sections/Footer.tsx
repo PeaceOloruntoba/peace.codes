@@ -8,9 +8,9 @@ const Footer = () => {
         </p>
 
         <p className="flex items-center gap-1">
-          Designed &amp; Built with{" "}
-          <span className="text-sky-500 font-bold">♥</span> using React
-          &amp; TailwindCSS
+          Designed &amp; built with{" "}
+          <span aria-label="love" className="font-bold text-sky-500">♥</span>{" "}
+          using Next.js &amp; Tailwind CSS
         </p>
       </div>
     </footer>

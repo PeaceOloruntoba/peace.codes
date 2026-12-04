@@ -30,22 +30,10 @@ const Skills: React.FC = () => {
               key={skill.name}
               className="group flex flex-col items-center gap-3 w-24 text-center cursor-pointer"
             >
-              {/* Icon Frame Box */}
-              <div className="w-16 h-16 flex items-center justify-center rounded-xl bg-transparent transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_4px_12px_rgba(16,185,129,0.15)]">
-                <img
-                  src={skill.iconUrl}
-                  alt={`${skill.name} icon`}
-                  className="w-10 h-10 object-contain transition-all duration-300 filter group-hover:grayscale-0 dark:brightness-100 dark:contrast-100"
-                  // Explicit design safety handling: Certain standard black icon assets need inversion to white dynamically in dark mode
-                  onError={(e) => {
-                    // Fail-safe handling for localized image loading anomalies
-                    e.currentTarget.style.display = "none";
-                  }}
-                  style={{
-                    // Ensures high-visibility compatibility for dark themes
-                    filter: "var(--tw-icon-filter)",
-                  }}
-                />
+              <div className="flex size-16 items-center justify-center rounded-2xl border border-zinc-200 bg-white font-mono text-lg font-bold text-sky-600 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:border-sky-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-sky-400">
+                <span aria-hidden="true">
+                  {skill.name === "C++" ? "C++" : skill.name.slice(0, 2)}
+                </span>
               </div>
 
               {/* Skill Text Label */}

@@ -11,7 +11,7 @@ import {
 import { contactInfo } from "../../data/contact";
 import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 
-const Contact: React.FC = () => {
+const Contact = () => {
   const [copiedType, setCopiedType] = useState<string | null>(null);
 
   const handleCopy = async (text: string, type: string) => {

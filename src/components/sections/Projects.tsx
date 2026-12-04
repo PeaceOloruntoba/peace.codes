@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { projectsData } from "../../data/projects";
 
 const Projects: React.FC = () => {
@@ -84,11 +85,7 @@ const Projects: React.FC = () => {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-sm font-bold hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
                       >
-                        <img
-                          src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg"
-                          alt="GitHub"
-                          className="w-4 h-4 dark:invert opacity-70 group-hover:opacity-100"
-                        />
+                        <FaGithub aria-hidden="true" className="size-4" />
                         <span>Source Code</span>
                       </a>
                     )}
