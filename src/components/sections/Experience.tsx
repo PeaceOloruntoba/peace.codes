@@ -33,10 +33,14 @@ const Experience: React.FC = () => {
               {/* Left Column: Company Branding & Identification */}
               <div className="flex items-start gap-4 md:w-1/4">
                 <div className="w-12 h-12 rounded-xl bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center overflow-hidden flex-shrink-0 border dark:border-zinc-700">
+                  <span className="absolute text-xs font-extrabold text-zinc-500 dark:text-zinc-400">
+                    {exp.company.substring(0, 2).toUpperCase()}
+                  </span>
                   <img
                     src={exp.logoUrl}
                     alt={`${exp.company} logo`}
-                    className="w-full h-full object-fit"
+                    loading="lazy"
+                    className="relative h-full w-full bg-zinc-200 object-contain dark:bg-zinc-800"
                     onError={(e) => {
                       // Fallback typography visual if image asset is temporarily missing
                       e.currentTarget.style.display = "none";

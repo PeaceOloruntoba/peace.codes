@@ -1,7 +1,5 @@
-import React from "react";
 import { ExternalLink } from "lucide-react";
 import { projectsData } from "../../data/projects";
-// import { FaGithub } from "react-icons/fa";
 
 const Projects: React.FC = () => {
   return (
@@ -36,10 +34,13 @@ const Projects: React.FC = () => {
                   {/* Subtle dark layout pattern layer matching screenshots */}
                   <div className="absolute inset-0 opacity-5 bg-[size:16px_16px] bg-[image:linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] dark:bg-[image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)]"></div>
 
-                  {/* Visual Placeholder Graphic - Add specific UI mockups to /public/projects/ as you like */}
-                  <div className="w-full h-full max-w-[440px] max-h-[240px] rounded-xl bg-zinc-200 dark:bg-zinc-800 shadow-xl border border-zinc-300/30 dark:border-zinc-700 flex items-center justify-center font-mono font-black text-4xl text-zinc-400 dark:text-zinc-600 tracking-wider group-hover:scale-[1.02] transition-transform duration-300 select-none">
-                    {project.imageFallback}
-                  </div>
+                  {project.imageUrl ? (
+                    <img src={project.imageUrl} alt={`${project.title} project preview`} loading="lazy" className="relative max-h-[280px] w-full max-w-[440px] rounded-xl object-cover shadow-xl transition-transform duration-300 group-hover:scale-[1.02]" />
+                  ) : (
+                    <div aria-label={`${project.title} preview`} className="relative flex h-[220px] w-full max-w-[440px] items-center justify-center rounded-xl border border-zinc-300/30 bg-zinc-200 font-mono text-4xl font-black tracking-wider text-zinc-400 shadow-xl transition-transform duration-300 group-hover:scale-[1.02] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-600">
+                      {project.imageFallback}
+                    </div>
+                  )}
                 </div>
 
                 {/* Right Side: Structured Specifications & Project Links */}

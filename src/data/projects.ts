@@ -7,7 +7,8 @@ export interface ProjectItem {
   techStack: string[];
   liveUrl: string;
   githubUrl?: string;
-  imageFallback: string; // Used to display initials if project images aren't loaded
+  imageFallback: string;
+  imageUrl?: string;
 }
 
 export const projectsData: ProjectItem[] = [
@@ -41,6 +42,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://kunibi.vercel.app",
     imageFallback: "KF",
+    imageUrl: "/images/kunibi.jpeg",
   },
   {
     id: 3,
@@ -73,6 +75,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://nikita-theta.vercel.app",
     imageFallback: "NR",
+    imageUrl: "/images/nikita.png",
   },
   {
     id: 5,
@@ -114,5 +117,6 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://esther-ekoko.vercel.app",
     imageFallback: "EE",
+    imageUrl: "/images/esther.jpeg",
   },
 ];

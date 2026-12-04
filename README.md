@@ -1,100 +1,44 @@
-# React + TypeScript + Vite
+# PeaceCodes portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio for Peace Oloruntoba, built with Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node.js 20.9 or later.
 
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open `http://localhost:3000` while the development server is running.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Production checks
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run typecheck
+npm run build
 ```
 
+The production build is a static Next.js export in `out/`. The portfolio does not require a server, API routes, or runtime environment variables.
 
+## Cloudflare Pages
 
-/src
-  /components
-    /sections
-      Header.tsx
-      Hero.tsx
-      About.tsx
-      Skills.tsx
-      Experience.tsx
-      Projects.tsx
-      Testimonial.tsx
-      Contact.tsx
-      Footer.tsx
-    /ui
-      ScrollToTop.tsx
-  /data
-    aboutContent.ts
-    contactContent.ts
-    experienceData.ts
-    projectsData.ts
-    skillsData.ts
-    testimonialsData.ts
-  App.tsx
+This project is configured for Cloudflare Pages using Next.js static export. In the existing Pages project, set:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Production branch | Your production Git branch |
+
+Cloudflare Pages will install dependencies, build the site, and publish `out/` for each deployment. For a local Pages runtime preview after building, run `npm run preview`.
+
+## Content and assets
+
+- Update portfolio copy and work history in `src/data/`.
+- Add project previews and company logos under `public/images/`.
+- Site title, search description, Open Graph details, and canonical domain are configured in `app/layout.tsx`.
+

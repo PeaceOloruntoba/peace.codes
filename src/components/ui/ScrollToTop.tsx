@@ -1,5 +1,6 @@
-// src/components/ui/ScrollToTop.tsx
-import React, { useState, useEffect } from "react";
+"use client";
+
+import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 
 const ScrollToTop: React.FC = () => {

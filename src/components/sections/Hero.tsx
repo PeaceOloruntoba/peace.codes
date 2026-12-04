@@ -84,13 +84,21 @@ const Hero: React.FC = () => {
               </p>
             </div>
 
-            {/* The main Image Card - Replace source with your actual image */}
-            <div className="w-[300px] h-[360px] md:w-[320px] md:h-[380px] bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-100 dark:border-zinc-800 relative z-10 overflow-hidden">
-              <img
-                src="/your-hero-image.png" // <--- PLACE YOUR ACTUAL PORTRAIT IMAGE HERE in /public folder
-                alt="Peace Oloruntoba"
-                className="w-full h-full object-cover object-center"
-              />
+            <div className="relative z-10 flex h-[360px] w-[300px] flex-col justify-between overflow-hidden rounded-2xl border border-zinc-100 bg-white p-8 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 md:h-[380px] md:w-[320px]">
+              <div className="absolute -right-20 -top-16 size-64 rounded-full bg-sky-500/10 blur-3xl" />
+              <div className="relative flex flex-1 items-center justify-center">
+                <span className="bg-gradient-to-br from-sky-400 via-sky-600 to-indigo-700 bg-clip-text font-mono text-[8rem] font-black tracking-[-0.12em] text-transparent">
+                  PO
+                </span>
+              </div>
+              <div className="relative border-t border-zinc-200 pt-5 dark:border-zinc-700">
+                <p className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">
+                  Software engineer
+                </p>
+                <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+                  Building thoughtful digital products.
+                </p>
+              </div>
             </div>
           </div>
         </div>

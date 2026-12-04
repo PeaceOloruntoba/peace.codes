@@ -17,17 +17,17 @@ const About: React.FC = () => {
         </div>
 
         <div className="grid md:grid-cols-12 gap-12 items-start">
-          {/* Left image slot, placeholder, matching Figma position */}
+          {/* Editorial illustration in place of an unavailable portrait. */}
           <div className="md:col-span-5 flex justify-center">
-            <div className="w-[320px] md:w-full max-w-[400px] h-[450px] bg-zinc-100 dark:bg-zinc-800 rounded-3xl border-4 border-white dark:border-zinc-950 shadow-inner overflow-hidden flex items-center justify-center relative">
-              <img
-                src="/your-about-image.jpg" // <--- PLACE YOUR ACTUAL ABOUT ME IMAGE HERE in /public folder
-                alt="Peace Oloruntoba working"
-                className="w-full h-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-              <div className="absolute bottom-6 left-6 font-semibold text-lg text-white">
-                Engineering Focused.
+            <div className="relative flex h-[420px] w-[320px] max-w-full items-center justify-center overflow-hidden rounded-3xl border-4 border-white bg-zinc-100 shadow-inner dark:border-zinc-950 dark:bg-zinc-800 md:h-[450px] md:w-full md:max-w-[400px]">
+              <div className="absolute -left-20 -top-16 size-72 rounded-full bg-sky-500/10 blur-3xl" />
+              <div className="relative text-center">
+                <p className="font-mono text-8xl font-black tracking-tighter text-sky-600 dark:text-sky-400">
+                  PO<span className="text-zinc-400">.</span>
+                </p>
+                <p className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">
+                  Engineering focused
+                </p>
               </div>
             </div>
           </div>

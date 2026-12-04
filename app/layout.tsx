@@ -1,0 +1,41 @@
+import type { Metadata, Viewport } from "next";
+import "@/src/index.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://peace.codes"),
+  title: "Peace Oloruntoba | Software Engineer",
+  description:
+    "Peace Oloruntoba is a software engineer in Lagos, Nigeria, building reliable web, backend, and mobile products with TypeScript, PHP, and Go.",
+  applicationName: "PeaceCodes",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://peace.codes",
+    title: "Peace Oloruntoba | Software Engineer",
+    description:
+      "Software engineer building reliable web, backend, and mobile products.",
+    siteName: "PeaceCodes",
+  },
+  twitter: {
+    card: "summary",
+    title: "Peace Oloruntoba | Software Engineer",
+    description:
+      "Software engineer building reliable web, backend, and mobile products.",
+  },
+  icons: { icon: "/favicon.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fafafa",
+  colorScheme: "light dark",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>{children}</body>
+    </html>
+  );
+}

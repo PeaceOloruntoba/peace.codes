@@ -1,5 +1,7 @@
 // src/components/sections/Contact.tsx
-import React, { useState } from "react";
+"use client";
+
+import { useState } from "react";
 import {
   Mail,
   Phone,
@@ -12,10 +14,14 @@ import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
 const Contact: React.FC = () => {
   const [copiedType, setCopiedType] = useState<string | null>(null);
 
-  const handleCopy = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(null), 2000);
+  const handleCopy = async (text: string, type: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedType(type);
+      window.setTimeout(() => setCopiedType(null), 2000);
+    } catch {
+      setCopiedType(null);
+    }
   };
 
   return (
@@ -95,6 +101,7 @@ const Contact: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-sky-500 transition-colors p-2"
+              aria-label="GitHub"
             >
               <FaGithub size={20} />
             </a>
@@ -103,6 +110,7 @@ const Contact: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-sky-500 transition-colors p-2"
+              aria-label="X (Twitter)"
             >
               <FaTwitter size={20} />
             </a>
@@ -111,6 +119,7 @@ const Contact: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-sky-500 transition-colors p-2"
+              aria-label="LinkedIn"
             >
               <FaLinkedin size={20} />
             </a>

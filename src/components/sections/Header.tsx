@@ -1,139 +1,142 @@
-// src/components/sections/Header.tsx
-import React, { useState } from "react";
-import { Menu, X, Sun, Moon, Briefcase } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { Briefcase, Menu, Moon, Sun, X } from "lucide-react";
 import { contactInfo } from "../../data/contact";
 
-interface HeaderProps {
-  darkMode: boolean;
-  setDarkMode: (value: boolean) => void;
-}
+const navLinks = [
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Work", id: "work" },
+  { label: "Contact", id: "contact" },
+];
 
-const Header: React.FC<HeaderProps> = ({ darkMode, setDarkMode }) => {
+export default function Header() {
+  const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navLinks = ["About", "Work", "Testimonials", "Contact"];
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("theme");
+    const shouldUseDark =
+      savedTheme === "dark" ||
+      (savedTheme === null &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-  const toggleMenu = () => setMenuOpen(!menuOpen);
+    setDarkMode(shouldUseDark);
+  }, []);
 
-  const Logo = () => (
-    <div className="flex items-center gap-2 font-mono font-extrabold text-2xl tracking-tighter text-zinc-950 dark:text-zinc-50">
-      <Briefcase className="size-7 text-sky-500" />
-      <div className="flex items-baseline">
-        <span className="text-zinc-950 dark:text-zinc-50">P</span>
-        <span className="text-sky-500 font-bold ml-0.5">e</span>
-        <span className="text-zinc-950 dark:text-zinc-50">O</span>
-        <span className="text-zinc-500 font-bold ml-0.5">/&gt;</span>
-      </div>
-    </div>
-  );
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    window.localStorage.setItem("theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
+
+  const toggleTheme = () => setDarkMode((current) => !current);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-zinc-50/90 dark:bg-zinc-950/90 backdrop-blur-sm border-b border-zinc-200/50 dark:border-zinc-800/50">
-      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Logo />
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-zinc-200/50 bg-zinc-50/90 backdrop-blur-sm dark:border-zinc-800/50 dark:bg-zinc-950/90">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+      >
+        <a
+          href="#hero"
+          onClick={closeMenu}
+          className="flex items-center gap-2 font-mono text-2xl font-extrabold tracking-tighter text-zinc-950 dark:text-zinc-50"
+          aria-label="PeaceCodes home"
+        >
+          <Briefcase aria-hidden="true" className="size-7 text-sky-500" />
+          <span>
+            P<span className="ml-0.5 text-sky-500">e</span>O
+            <span className="ml-0.5 text-zinc-500">/&gt;</span>
+          </span>
+        </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-10">
-          <ul className="flex items-center gap-8 text-zinc-600 dark:text-zinc-300 font-medium">
-            {navLinks.map((link) => (
-              <li key={link}>
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .getElementById(link.toLowerCase())
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="hover:text-sky-500 transition"
-                >
-                  {link}
+        <div className="hidden items-center gap-10 md:flex">
+          <ul className="flex items-center gap-8 font-medium text-zinc-600 dark:text-zinc-300">
+            {navLinks.map(({ label, id }) => (
+              <li key={id}>
+                <a className="transition hover:text-sky-500" href={`#${id}`}>
+                  {label}
                 </a>
               </li>
             ))}
           </ul>
-
           <div className="flex items-center gap-4">
             <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-sky-500/50 transition-colors"
-              aria-label="Toggle Theme"
+              type="button"
+              onClick={toggleTheme}
+              className="rounded-lg border border-zinc-200 bg-zinc-100 p-2.5 text-zinc-700 transition-colors hover:border-sky-500/50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+              aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
             >
               {darkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <a
               href={`mailto:${contactInfo.email}`}
-              className="px-6 py-2.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 font-semibold hover:bg-sky-600 dark:hover:bg-sky-400 transition"
+              className="rounded-lg bg-zinc-900 px-6 py-2.5 font-semibold text-zinc-50 transition hover:bg-sky-600 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-sky-400"
             >
               Contact Me
             </a>
           </div>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center gap-4">
+        <div className="flex items-center gap-3 md:hidden">
           <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="p-2.5 rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors"
-            aria-label="Toggle Theme Mobile"
+            type="button"
+            onClick={toggleTheme}
+            className="rounded-lg p-2.5 text-zinc-700 transition-colors dark:text-zinc-300"
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} theme`}
           >
             {darkMode ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <button
-            onClick={toggleMenu}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
             className="text-zinc-950 dark:text-zinc-50"
-            aria-label="Open Menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             {menuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Wrapper */}
       {menuOpen && (
-        <div className="fixed inset-0 top-[73px] h-[calc(100vh-73px)] z-40 md:hidden flex">
-          {/* 1. 80% Drawer Content (Sliding/appearing from the left) */}
-          <div className="w-[80%] max-w-[400px] h-full p-8 flex flex-col justify-between bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200/50 dark:border-zinc-800/50 shadow-2xl">
+        <div
+          id="mobile-navigation"
+          className="fixed inset-x-0 bottom-0 top-[73px] z-40 flex md:hidden"
+        >
+          <div className="flex h-full w-[80%] max-w-[400px] flex-col justify-between border-r border-zinc-200/50 bg-zinc-50 p-8 shadow-2xl dark:border-zinc-800/50 dark:bg-zinc-950">
             <ul className="flex flex-col gap-6 text-xl font-semibold text-zinc-800 dark:text-zinc-200">
-              {navLinks.map((link) => (
-                <li key={link}>
+              {navLinks.map(({ label, id }) => (
+                <li key={id}>
                   <a
-                    href={`#${link.toLowerCase()}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document
-                        .getElementById(link.toLowerCase())
-                        ?.scrollIntoView({ behavior: "smooth" });
-                      toggleMenu();
-                    }}
-                    className="block hover:text-sky-500 transition"
+                    href={`#${id}`}
+                    onClick={closeMenu}
+                    className="block hover:text-sky-500"
                   >
-                    {link}
+                    {label}
                   </a>
                 </li>
               ))}
             </ul>
-
-            <div className="pt-8 border-t border-zinc-100 dark:border-zinc-800">
-              <a
-                href={`mailto:${contactInfo.email}`}
-                onClick={toggleMenu}
-                className="block w-full text-center px-6 py-3.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 font-bold text-lg hover:bg-sky-600 dark:hover:bg-sky-400 transition"
-              >
-                Hire Me
-              </a>
-            </div>
+            <a
+              href={`mailto:${contactInfo.email}`}
+              onClick={closeMenu}
+              className="block w-full rounded-xl bg-zinc-900 px-6 py-3.5 text-center text-lg font-bold text-zinc-50 transition hover:bg-sky-600 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-sky-400"
+            >
+              Hire Me
+            </a>
           </div>
-
-          {/* 2. Remaining Width Overlay (Click to close with backdrop blur) */}
-          <div
-            onClick={toggleMenu}
-            className="flex-1 h-full bg-black/20 dark:bg-black/40 backdrop-blur-sm cursor-pointer"
+          <button
+            type="button"
+            onClick={closeMenu}
+            className="h-full flex-1 cursor-pointer bg-black/20 backdrop-blur-sm dark:bg-black/40"
+            aria-label="Close menu"
           />
         </div>
       )}
     </header>
   );
-};
-
-export default Header;
+}
