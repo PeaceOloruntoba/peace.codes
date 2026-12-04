@@ -27,3 +27,5 @@ wrangler.toml.local
 *.njsproj
 *.sln
 *.sw?
+.vinext/
+.cloudflare/
