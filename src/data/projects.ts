@@ -4,7 +4,8 @@ export interface ProjectItem {
   id: number;
   title: string;
   description: string;
-  techStack: string[];
+  techStack?: string[];
+  category?: string;
   liveUrl: string;
   githubUrl?: string;
   imageFallback: string;
@@ -12,6 +13,66 @@ export interface ProjectItem {
 }
 
 export const projectsData: ProjectItem[] = [
+  {
+    id: 8,
+    title: "Aurevia Learn",
+    description:
+      "A digital learning experience designed to help learners discover and engage with educational content through a clear, accessible web platform.",
+    category: "Learning platform",
+    techStack: [],
+    liveUrl: "https://aurevialearn.com",
+    imageFallback: "AL",
+  },
+  {
+    id: 3,
+    title: "BunziMeal",
+    description:
+      "A smart meal-planning experience for Nigerian households. It turns dietary preferences, budgets, and ingredients on hand into practical meal plans, guided preparation, and an automatically organized grocery list, with an AI nutritionist for food and ingredient questions.",
+    category: "Meal planning",
+    techStack: ["TypeScript", "React Native", "Expo", "OpenAI API", "Node.js", "Tailwind CSS"],
+    liveUrl: "https://bunzimeal.com",
+    imageFallback: "BM",
+  },
+  {
+    id: 9,
+    title: "FutoLife",
+    description:
+      "A responsive digital experience for the FutoLife platform, providing a clear way for visitors to explore the service and its core offering.",
+    category: "Web platform",
+    techStack: [],
+    liveUrl: "https://futolife.app",
+    imageFallback: "FL",
+  },
+  {
+    id: 10,
+    title: "HRMAN",
+    description:
+      "A multi-tenant HR and workforce management platform built for growing African businesses. It brings payroll, recruitment, attendance, shift scheduling, performance, training, and multi-location operations into one system, with connected insights and local statutory payroll workflows.",
+    category: "HR & workforce",
+    techStack: [],
+    liveUrl: "https://hrman.com.ng",
+    imageFallback: "HR",
+  },
+  {
+    id: 11,
+    title: "Landfairy Global",
+    description:
+      "A corporate website for a Nigerian landscape architecture and horticulture firm. It presents the full project lifecycle—from landscape planning and installation to irrigation and ongoing property maintenance—alongside recent work and a direct quote-request journey.",
+    category: "Landscape & property",
+    techStack: [],
+    liveUrl: "https://landfairyglobal.com",
+    imageFallback: "LG",
+  },
+  {
+    id: 12,
+    title: "Nigeria Lex",
+    description:
+      "An independent research and market-intelligence platform for Nigeria’s corporate legal sector. It brings together legal market research, firm and practitioner profiles, institutional intelligence, and analysis to help investors, businesses, and advisers make informed decisions.",
+    category: "Legal market intelligence",
+    techStack: [],
+    liveUrl: "https://nigerialex.com",
+    imageFallback: "NL",
+  },
   {
     id: 1,
     title: "VC-Store",
@@ -43,22 +104,6 @@ export const projectsData: ProjectItem[] = [
     liveUrl: "https://kunibi.vercel.app",
     imageFallback: "KF",
     imageUrl: "/images/kunibi.jpeg",
-  },
-  {
-    id: 3,
-    title: "BunziMeal Planner",
-    description:
-      "An intelligent, cross-platform AI-driven meal planning and nutritional ecosystem. It features a personalized AI Nutritionist and AI Dietician that dynamically generates automated weekly meal schedules, builds optimized shopping lists, manages real-time pantry inventory, and executes detailed health and diet tracking tailored to custom user preferences.",
-    techStack: [
-      "TypeScript",
-      "React Native",
-      "Expo",
-      "OpenAI API",
-      "Node.js",
-      "Tailwind CSS",
-    ],
-    liveUrl: "https://bunzimeal.com",
-    imageFallback: "BM",
   },
   {
     id: 4,

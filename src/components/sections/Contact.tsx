@@ -70,12 +70,14 @@ const Contact = () => {
           {/* Phone Row */}
           <div className="flex items-center gap-4 group">
             <Phone className="size-6 md:size-8 text-zinc-500 dark:text-zinc-400" />
-            <a
-              href={`tel:${contactInfo.phone}`}
-              className="text-xl md:text-3xl font-extrabold tracking-tighter text-zinc-950 dark:text-zinc-50 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
+            <button
+              type="button"
+              onClick={() => window.location.assign(`tel:${contactInfo.phone}`)}
+              aria-label={`Call ${contactInfo.phone}`}
+              className="text-left text-xl font-extrabold tracking-tighter text-zinc-950 transition-colors hover:text-sky-500 dark:text-zinc-50 dark:hover:text-sky-400 md:text-3xl"
             >
               {contactInfo.phone}
-            </a>
+            </button>
             <button
               onClick={() => handleCopy(contactInfo.phone, "phone")}
               className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors"

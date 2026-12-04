@@ -1,110 +1,59 @@
-// src/components/sections/Hero.tsx
 import React from "react";
-import { MapPin, Target} from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { aboutContent } from "../../data/about";
 import { contactInfo } from "../../data/contact";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import HeroPortraitStack from "./HeroPortraitStack";
 
-const Hero: React.FC = () => {
-  return (
-    <section
-      id="hero"
-      className="relative pt-32 pb-16 md:pt-40 md:pb-24 px-6 bg-zinc-50 dark:bg-zinc-950 overflow-hidden"
-    >
-      {/* Subtle grid background, like image */}
-      <div className="absolute inset-0 z-0 opacity-10 [mask-image:linear-gradient(to_bottom,white_10%,transparent_90%)] bg-[size:32px_32px] bg-[image:linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[image:linear-gradient(to_right,#3f3f46_1px,transparent_1px),linear-gradient(to_bottom,#3f3f46_1px,transparent_1px)]"></div>
-
-      <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 items-center relative z-10">
-        {/* Left Text Content - Figma alignment */}
-        <div className="md:col-span-8 flex flex-col gap-6">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tighter text-zinc-950 dark:text-zinc-50 leading-tight">
-            Hi, I&apos;m Peace Oloruntoba{" "}
-            <span className="text-sky-500 ml-1">👋</span>
-          </h1>
-          <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-3xl">
-            A Senior Software Engineer specializing in building functional,
-            performant digital experiences. With primary tools in TypeScript,
-            PHP, and Go, I create robust applications across frontend, backend,
-            mobile, and emergent tech. Thriving in Lagos, Nigeria, I&apos;m open
-            to remote roles globally.
-          </p>
-
-          <div className="flex flex-col gap-4 mt-2">
-            <div className="flex items-center gap-3 text-sm text-zinc-600 dark:text-zinc-400">
-              <MapPin className="size-5 text-sky-500" />
-              <span>{aboutContent.locationStatus}</span>
-            </div>
-            {/* Status notice card, matching images */}
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm self-start">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
-              </span>
-              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                Available for new opportunities
-              </span>
-            </div>
-          </div>
-
-          {/* Social Links matching images */}
-          <div className="flex items-center gap-4 pt-6 text-zinc-500 dark:text-zinc-400">
-            <a
-              href={contactInfo.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-sky-500 transition-colors"
-            >
-              <FaLinkedin size={22} />
-            </a>
-            <a
-              href={contactInfo.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-sky-500 transition-colors"
-            >
-              <FaGithub size={22} />
-            </a>
-          </div>
+const Hero: React.FC = () => (
+  <section id="hero" className="relative isolate overflow-hidden bg-zinc-50 px-4 pb-16 pt-28 dark:bg-zinc-950 sm:px-6 sm:pb-20 sm:pt-32 lg:pb-28">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background:radial-gradient(ellipse_at_70%_20%,rgba(14,165,233,0.11),transparent_44%)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(to_right,#94a3b8_1px,transparent_1px),linear-gradient(to_bottom,#94a3b8_1px,transparent_1px)] [background-size:36px_36px] [mask-image:linear-gradient(to_bottom,black,transparent_82%)]" />
+    <div className="mx-auto grid max-w-7xl items-center gap-10 sm:gap-14 md:grid-cols-[minmax(0,1fr)_minmax(300px,0.8fr)] lg:gap-20">
+      <div className="flex flex-col items-start">
+        <p className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white/80 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-800 shadow-sm dark:border-sky-900 dark:bg-zinc-900/80 dark:text-sky-300 sm:text-xs">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-sky-500" />
+          Senior software engineer · CTO
+        </p>
+        <h1 className="mt-6 max-w-3xl text-[2.65rem] font-bold leading-[1.04] tracking-[-0.055em] text-zinc-950 dark:text-zinc-50 sm:mt-7 sm:text-6xl lg:text-[4.5rem]">
+          I lead teams and build the systems behind{" "}
+          <span className="bg-gradient-to-r from-sky-600 to-indigo-500 bg-clip-text text-transparent dark:from-sky-400 dark:to-indigo-300">ambitious products.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300 sm:mt-7 sm:text-lg sm:leading-8">
+          I’m Peace Oloruntoba, a hands-on technical leader working across product engineering and backend systems. From TypeScript platforms and APIs to multi-tenant products and mobile experiences, I shape the architecture and stay close to delivery through production.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 text-sm text-zinc-600 dark:text-zinc-400 sm:flex-row sm:items-center sm:gap-5">
+          <span className="inline-flex items-center gap-2"><MapPin aria-hidden="true" className="size-4 text-sky-500" />{aboutContent.locationStatus}</span>
+          <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50" /><span className="relative inline-flex size-2 rounded-full bg-emerald-500" /></span>Open to the right remote opportunity</span>
         </div>
-
-        {/* Right Image/Card Area - Figma layout */}
-        <div className="md:col-span-4 flex justify-center md:justify-end">
-          <div className="relative">
-            {/* The stacked visual element shown in screenshots */}
-            <div className="absolute -inset-4 bg-zinc-200 dark:bg-zinc-800/60 rounded-3xl [transform:rotate(5deg)] scale-105 z-0"></div>
-            <div className="absolute -inset-2 bg-zinc-300 dark:bg-zinc-700/80 rounded-2xl [transform:rotate(-3deg)] scale-105 z-0"></div>
-
-            {/* The "Notice" card overlay as requested, using Target icon */}
-            <div className="absolute top-1/3 -right-6 md:-right-10 z-20 px-5 py-3 rounded-xl bg-white/95 dark:bg-zinc-900/95 shadow-xl border border-zinc-100 dark:border-zinc-800 flex items-center gap-3">
-              <div className="p-2 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400">
-                <Target size={20} strokeWidth={2.5} />
-              </div>
-              <p className="text-sm font-bold text-zinc-900 dark:text-zinc-50">
-                Problem Solver
-              </p>
-            </div>
-
-            <div className="relative z-10 flex h-[360px] w-[300px] flex-col justify-between overflow-hidden rounded-2xl border border-zinc-100 bg-white p-8 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 md:h-[380px] md:w-[320px]">
-              <div className="absolute -right-20 -top-16 size-64 rounded-full bg-sky-500/10 blur-3xl" />
-              <div className="relative flex flex-1 items-center justify-center">
-                <span className="bg-gradient-to-br from-sky-400 via-sky-600 to-indigo-700 bg-clip-text font-mono text-[8rem] font-black tracking-[-0.12em] text-transparent">
-                  PO
-                </span>
-              </div>
-              <div className="relative border-t border-zinc-200 pt-5 dark:border-zinc-700">
-                <p className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">
-                  Software engineer
-                </p>
-                <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-                  Building thoughtful digital products.
-                </p>
-              </div>
-            </div>
-          </div>
+        <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <a href="#work" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-100">
+            Explore selected work <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+          <a href="#experience" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-sky-400 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-100 dark:hover:text-sky-300">
+            Engineering experience <ArrowDown aria-hidden="true" className="size-4" />
+          </a>
+        </div>
+        <div className="mt-7 flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs font-medium">Find me online</span>
+          <a href={contactInfo.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)" className="rounded-lg p-2 transition hover:bg-zinc-200 hover:text-sky-600 dark:hover:bg-zinc-800 dark:hover:text-sky-400"><FaLinkedin aria-hidden="true" size={19} /></a>
+          <a href={contactInfo.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" className="rounded-lg p-2 transition hover:bg-zinc-200 hover:text-sky-600 dark:hover:bg-zinc-800 dark:hover:text-sky-400"><FaGithub aria-hidden="true" size={19} /></a>
+        </div>
+        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Engineering focus">
+          {["TypeScript", "Platform engineering", "Team leadership"].map((item) => (
+            <li key={item} className="rounded-full border border-zinc-200/80 bg-white/60 px-3 py-1.5 font-mono text-[10px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400 sm:text-xs">{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+        <HeroPortraitStack />
+        <div className="pointer-events-none absolute -left-2 bottom-10 hidden rounded-xl border border-zinc-200/80 bg-white/90 px-4 py-3 shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/90 sm:block md:-left-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">Engineering mindset</p>
+          <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">Design · Build · Deliver</p>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;

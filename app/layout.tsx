@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   description:
     "Peace Oloruntoba is a software engineer in Lagos, Nigeria, building reliable web, backend, and mobile products with TypeScript, PHP, and Go.",
   applicationName: "PeaceCodes",
+  other: {
+    "format-detection": "telephone=no, date=no, email=no, address=no",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

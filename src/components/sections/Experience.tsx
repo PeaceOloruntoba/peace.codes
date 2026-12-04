@@ -1,97 +1,102 @@
-// src/components/sections/Experience.tsx
 import React from "react";
 import { experienceData } from "../../data/experience";
 
-const Experience: React.FC = () => {
-  return (
-    <section
-      id="experience"
-      className="py-20 md:py-28 px-6 bg-white dark:bg-zinc-900"
-    >
-      <div className="max-w-4xl mx-auto">
-        {/* Section Header Pill */}
-        <div className="flex flex-col items-center text-center mb-6">
-          <span className="px-4 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold tracking-wider text-zinc-800 dark:text-zinc-300 uppercase border border-zinc-200 dark:border-zinc-700">
-            Experience
-          </span>
-        </div>
+const Experience: React.FC = () => (
+  <section
+    id="experience"
+    className="bg-white px-4 py-16 dark:bg-zinc-900 sm:px-6 sm:py-20 md:py-28"
+  >
+    <div className="mx-auto max-w-5xl">
+      <div className="mb-10 text-center sm:mb-14">
+        <span className="inline-flex rounded-full border border-zinc-200 bg-zinc-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+          Experience
+        </span>
+        <h2 className="mt-4 text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
+          Building, shipping, and leading
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
+          A look at the teams and products I’ve helped move forward.
+        </p>
+      </div>
 
-        {/* Subtitle */}
-        <div className="text-center mb-16">
-          <p className="text-lg text-zinc-600 dark:text-zinc-400">
-            A quick summary of my most recent professional milestones:
-          </p>
-        </div>
-
-        {/* Timeline Stack Container */}
-        <div className="flex flex-col gap-10">
-          {experienceData.map((exp) => (
-            <div
-              key={exp.id}
-              className="p-8 rounded-2xl border border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-950/40 backdrop-blur-sm shadow-sm transition-all duration-300 hover:border-sky-500/30 flex flex-col md:flex-row justify-between gap-6"
-            >
-              {/* Left Column: Company Branding & Identification */}
-              <div className="flex items-start gap-4 md:w-1/4">
-                <div className="w-12 h-12 rounded-xl bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center overflow-hidden flex-shrink-0 border dark:border-zinc-700">
-                  <span className="absolute text-xs font-extrabold text-zinc-500 dark:text-zinc-400">
-                    {exp.company.substring(0, 2).toUpperCase()}
-                  </span>
-                  <img
-                    src={exp.logoUrl}
-                    alt={`${exp.company} logo`}
-                    loading="lazy"
-                    className="relative h-full w-full bg-zinc-200 object-contain dark:bg-zinc-800"
-                    onError={(e) => {
-                      // Fallback typography visual if image asset is temporarily missing
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                  {/* <span className="text-xs font-extrabold text-zinc-400 select-none absolute">
-                    {exp.company.substring(0, 2).toUpperCase()}
-                  </span> */}
+      <ol
+        aria-label="Career history"
+        className="relative ml-3 space-y-5 border-l border-zinc-200 dark:border-zinc-800 sm:ml-4 sm:space-y-7"
+      >
+        {experienceData.map((exp) => (
+          <li key={exp.id} className="relative pl-6 sm:pl-8">
+            <span
+              aria-hidden="true"
+              className="absolute -left-[7px] top-6 size-3.5 rounded-full border-[3px] border-sky-500 bg-white ring-4 ring-white dark:bg-zinc-900 dark:ring-zinc-900"
+            />
+            <article className="rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-5 shadow-sm transition-colors hover:border-sky-500/40 dark:border-zinc-800 dark:bg-zinc-950/40 sm:p-7">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 dark:border-zinc-700 dark:bg-zinc-800">
+                    <span
+                      aria-hidden="true"
+                      className="absolute text-xs font-extrabold text-zinc-500 dark:text-zinc-400"
+                    >
+                      {exp.company.substring(0, 2).toUpperCase()}
+                    </span>
+                    {exp.logoUrl?.startsWith("/") && (
+                      <img
+                        src={exp.logoUrl}
+                        alt={`${exp.company} logo`}
+                        loading="lazy"
+                        className="relative size-full bg-zinc-200 object-contain dark:bg-zinc-800"
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-base font-bold text-zinc-950 dark:text-zinc-50 sm:text-lg">
+                      {exp.company}
+                    </h3>
+                    {exp.locationStatus && (
+                      <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        {exp.locationStatus}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <div>
-                  <h4 className="text-lg font-bold text-zinc-950 dark:text-zinc-50 leading-tight">
-                    {exp.company}
-                  </h4>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                    {exp.locationStatus}
-                  </p>
+
+                <div className="flex flex-wrap items-center gap-2 pl-14 sm:justify-end sm:pl-0">
+                  {exp.employmentType && (
+                    <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-950/70 dark:text-sky-300">
+                      {exp.employmentType}
+                    </span>
+                  )}
+                  <span className="rounded-full bg-zinc-200/70 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 sm:text-sm">
+                    {exp.duration}
+                  </span>
                 </div>
               </div>
 
-              {/* Middle Column: Core Content & Technical Metrics */}
-              <div className="flex-1 flex flex-col gap-3">
-                <h3 className="text-xl font-extrabold text-zinc-950 dark:text-zinc-50">
+              <div className="mt-4 sm:mt-5">
+                <h4 className="text-lg font-extrabold leading-snug text-zinc-950 dark:text-zinc-50 sm:text-xl">
                   {exp.role}
-                </h3>
-                <ul className="list-none flex flex-col gap-2">
-                  {exp.achievements.map((bullet, index) => (
+                </h4>
+                <ul className="mt-3 space-y-2.5">
+                  {exp.achievements.map((achievement, index) => (
                     <li
-                      key={index}
-                      className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed flex items-start"
+                      key={`${exp.id}-${index}`}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base"
                     >
-                      <span className="text-sky-500 mr-2 font-bold select-none">
-                        •
-                      </span>
-                      <span>{bullet}</span>
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-500"
+                      />
+                      <span>{achievement}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-
-              {/* Right Column: Time Frame Label */}
-              <div className="text-right flex-shrink-0 md:w-1/5">
-                <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap bg-zinc-100 dark:bg-zinc-800/60 px-3 py-1 rounded-full md:bg-transparent md:p-0">
-                  {exp.duration}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
 
 export default Experience;

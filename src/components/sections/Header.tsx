@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Briefcase, Menu, Moon, Sun, X } from "lucide-react";
 import { contactInfo } from "../../data/contact";
 
@@ -11,35 +11,50 @@ const navLinks = [
   { label: "Contact", id: "contact" },
 ];
 
+const themeChangeEvent = "peacecodes-theme-change";
+let themeOverride: boolean | null = null;
+
+function getThemeSnapshot() {
+  if (themeOverride !== null) return themeOverride;
+
+  try {
+    const savedTheme = window.localStorage.getItem("theme");
+    if (savedTheme !== null) return savedTheme === "dark";
+  } catch {
+    // Use the system preference when browser storage is unavailable.
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function subscribeToTheme(onChange: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  window.addEventListener(themeChangeEvent, onChange);
+  mediaQuery.addEventListener("change", onChange);
+
+  return () => {
+    window.removeEventListener(themeChangeEvent, onChange);
+    mediaQuery.removeEventListener("change", onChange);
+  };
+}
+
 export default function Header() {
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    let savedTheme: string | null = null;
-    try {
-      savedTheme = window.localStorage.getItem("theme");
-    } catch {
-      // Use the system preference when browser storage is unavailable.
-    }
-    const shouldUseDark =
-      savedTheme === "dark" ||
-      (savedTheme === null &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-    setDarkMode(shouldUseDark);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
+
+  const toggleTheme = () => {
+    themeOverride = !darkMode;
     try {
-      window.localStorage.setItem("theme", darkMode ? "dark" : "light");
+      window.localStorage.setItem("theme", themeOverride ? "dark" : "light");
     } catch {
       // The selected theme still applies for this visit.
     }
-  }, [darkMode]);
-
-  const toggleTheme = () => setDarkMode((current) => !current);
+    window.dispatchEvent(new Event(themeChangeEvent));
+  };
   const closeMenu = () => setMenuOpen(false);
 
   return (
