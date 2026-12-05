@@ -153,7 +153,7 @@ export const projectsData: ProjectItem[] = [
       "An open-source developer tool providing a public, highly performant REST API to fetch comprehensive geographical information about Nigeria, including all states and their respective Local Government Areas (LGAs). Currently scaling the core datasets to safely map out population indices, total landmass calculations, and regional socio-political data points.",
     techStack: ["TypeScript", "Node.js", "Firebase", "Serverless Functions"],
     liveUrl: "https://nigeria-states-free-api.vercel.app",
-    githubUrl: "https://github.com/PeaceOloruntoba",
+    githubUrl: "https://github.com/PeaceOloruntoba/nigeria-states-free-api",
     imageFallback: "NG",
     imageUrl: "/images/projects/nigeria-states-api.png",
   },
