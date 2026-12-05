@@ -22,6 +22,7 @@ export const projectsData: ProjectItem[] = [
     techStack: [],
     liveUrl: "https://aurevialearn.com",
     imageFallback: "AL",
+    imageUrl: "/images/projects/aurevia-learn.png",
   },
   {
     id: 3,
@@ -32,6 +33,7 @@ export const projectsData: ProjectItem[] = [
     techStack: ["TypeScript", "React Native", "Expo", "OpenAI API", "Node.js", "Tailwind CSS"],
     liveUrl: "https://bunzimeal.com",
     imageFallback: "BM",
+    imageUrl: "/images/projects/bunzimeal.png",
   },
   {
     id: 9,
@@ -42,6 +44,7 @@ export const projectsData: ProjectItem[] = [
     techStack: [],
     liveUrl: "https://futolife.app",
     imageFallback: "FL",
+    imageUrl: "/images/projects/futolife.png",
   },
   {
     id: 10,
@@ -52,6 +55,7 @@ export const projectsData: ProjectItem[] = [
     techStack: [],
     liveUrl: "https://hrman.com.ng",
     imageFallback: "HR",
+    imageUrl: "/images/projects/hrman.png",
   },
   {
     id: 11,
@@ -62,6 +66,7 @@ export const projectsData: ProjectItem[] = [
     techStack: [],
     liveUrl: "https://landfairyglobal.com",
     imageFallback: "LG",
+    imageUrl: "/images/projects/landfairy.png",
   },
   {
     id: 12,
@@ -72,6 +77,7 @@ export const projectsData: ProjectItem[] = [
     techStack: [],
     liveUrl: "https://nigerialex.com",
     imageFallback: "NL",
+    imageUrl: "/images/projects/nigeria-lex.png",
   },
   {
     id: 1,
@@ -87,6 +93,7 @@ export const projectsData: ProjectItem[] = [
       "MongoDB",
     ],
     liveUrl: "https://shopfromvcstore.com",
+    imageUrl: "/images/projects/vc-store.png",
     imageFallback: "VC",
   },
   {
@@ -137,6 +144,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://myfarmsight.com",
     imageFallback: "MF",
+    imageUrl: "/images/projects/myfarmsight.png",
   },
   {
     id: 6,
@@ -147,6 +155,7 @@ export const projectsData: ProjectItem[] = [
     liveUrl: "https://nigeria-states-free-api.vercel.app",
     githubUrl: "https://github.com/PeaceOloruntoba",
     imageFallback: "NG",
+    imageUrl: "/images/projects/nigeria-states-api.png",
   },
   {
     id: 7,
