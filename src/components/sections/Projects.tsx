@@ -1,8 +1,10 @@
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projectsData } from "../../data/projects";
+import Link from "next/link";
 
-const Projects: React.FC = () => {
+const Projects: React.FC<{ limit?: number }> = ({ limit }) => {
+  const projects = limit ? projectsData.slice(0, limit) : projectsData;
   return (
     <section
       id="work"
@@ -25,7 +27,7 @@ const Projects: React.FC = () => {
         </div>
 
         <div className="flex flex-col gap-8 md:gap-12">
-          {projectsData.map((project, index) => {
+          {projects.map((project, index) => {
             const isEven = index % 2 === 0;
 
             return (
@@ -103,6 +105,11 @@ const Projects: React.FC = () => {
             );
           })}
         </div>
+        {limit && (
+          <div className="mt-10 text-center">
+            <Link href="/work" className="font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300">View all projects →</Link>
+          </div>
+        )}
       </div>
     </section>
   );

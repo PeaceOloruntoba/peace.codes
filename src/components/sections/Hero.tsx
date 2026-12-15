@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { aboutContent } from "../../data/about";
 import { contactInfo } from "../../data/contact";
 import HeroPortraitStack from "./HeroPortraitStack";
+import Link from "next/link";
 
 const Hero: React.FC = () => (
   <section id="hero" className="relative isolate overflow-hidden bg-zinc-50 px-4 pb-16 pt-28 dark:bg-zinc-950 sm:px-6 sm:pb-20 sm:pt-32 lg:pb-28">
@@ -27,12 +28,12 @@ const Hero: React.FC = () => (
           <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-50" /><span className="relative inline-flex size-2 rounded-full bg-emerald-500" /></span>Open to the right remote opportunity</span>
         </div>
         <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a href="#work" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-100">
+          <Link href="/work" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-zinc-950/10 transition hover:-translate-y-0.5 hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-white dark:text-zinc-950 dark:hover:bg-sky-100">
             Explore selected work <ArrowUpRight aria-hidden="true" className="size-4" />
-          </a>
-          <a href="#experience" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-sky-400 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-100 dark:hover:text-sky-300">
+          </Link>
+          <Link href="/experience" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white/70 px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-sky-400 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-100 dark:hover:text-sky-300">
             Engineering experience <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
+          </Link>
         </div>
         <div className="mt-7 flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
           <span className="text-xs font-medium">Find me online</span>

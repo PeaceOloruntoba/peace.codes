@@ -2,13 +2,15 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Briefcase, Menu, Moon, Sun, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { contactInfo } from "../../data/contact";
 
 const navLinks = [
-  { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
-  { label: "Work", id: "work" },
-  { label: "Contact", id: "contact" },
+  { label: "About", href: "/about" },
+  { label: "Experience", href: "/experience" },
+  { label: "Work", href: "/work" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const themeChangeEvent = "peacecodes-theme-change";
@@ -39,6 +41,7 @@ function subscribeToTheme(onChange: () => void) {
 }
 
 export default function Header() {
+  const pathname = usePathname();
   const darkMode = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -63,8 +66,8 @@ export default function Header() {
         aria-label="Main navigation"
         className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
       >
-        <a
-          href="#hero"
+        <Link
+          href="/"
           onClick={closeMenu}
           className="flex items-center gap-2 font-mono text-2xl font-extrabold tracking-tighter text-zinc-950 dark:text-zinc-50"
           aria-label="PeaceCodes home"
@@ -74,15 +77,15 @@ export default function Header() {
             P<span className="ml-0.5 text-sky-500">e</span>O
             <span className="ml-0.5 text-zinc-500">/&gt;</span>
           </span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-10 md:flex">
           <ul className="flex items-center gap-8 font-medium text-zinc-600 dark:text-zinc-300">
-            {navLinks.map(({ label, id }) => (
-              <li key={id}>
-                <a className="transition hover:text-sky-500" href={`#${id}`}>
+            {navLinks.map(({ label, href }) => (
+              <li key={href}>
+                <Link aria-current={pathname === href ? "page" : undefined} className="transition hover:text-sky-500" href={href}>
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -133,15 +136,16 @@ export default function Header() {
         >
           <div className="flex h-full w-[80%] max-w-[400px] flex-col justify-between border-r border-zinc-200/50 bg-zinc-50 p-8 shadow-2xl dark:border-zinc-800/50 dark:bg-zinc-950">
             <ul className="flex flex-col gap-6 text-xl font-semibold text-zinc-800 dark:text-zinc-200">
-              {navLinks.map(({ label, id }) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
+              {navLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
                     onClick={closeMenu}
+                    aria-current={pathname === href ? "page" : undefined}
                     className="block hover:text-sky-500"
                   >
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

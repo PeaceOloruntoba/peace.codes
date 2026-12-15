@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, Blocks, Code2, GitBranch } from "lucide-react";
 import { aboutContent } from "../../data/about";
+import Link from "next/link";
 
 const focusAreas = [
   { icon: Blocks, title: "Platform engineering", detail: "Backend systems, APIs, and multi-tenant products." },
@@ -50,9 +51,9 @@ const About: React.FC = () => (
               ))}
             </div>
           </div>
-          <a href="#contact" className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-sky-700 transition hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300">
+          <Link href="/contact" className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-sky-700 transition hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300">
             Let’s talk about what you’re building <ArrowUpRight aria-hidden="true" className="size-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>
